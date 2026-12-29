@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "28e09b9e2259b6d8910a87887f7f919c2d63d6d27d2d6e2a404325ce573bfde4",
-      "source": {
-        "revision": "52370b6b124e48817ae269ccbc67bf275cafc9e3",
-        "path": "README.md",
-        "sha256": "f87d8fb256055b3eef60b4c374f0a62d31f36f4876c73cc34e2afc56b562f809",
-        "authors": [
-          "Bill Sands",
-          "Norbert W. Sauer",
-          "Robert E. Woodrow"
-        ],
-        "locator": "Open Problem Garden 1808, first highlighted problem, three available colors",
-        "prior_credit": "Bill Sands, Norbert W. Sauer and Robert E. Woodrow posed the three-color problem in 1982. The Garden uses paths out of the selected vertex. The tournament and arc-color conventions follow @LAPRAI in Open Math Agents."
-      },
       "reading": {
         "en": {
           "statement": "In every tournament whose arcs are colored from a palette of three colors, must there be either a rainbow directed triangle or a vertex $v$ from which every other vertex is reachable by a monochromatic directed path?",
@@ -37,7 +23,45 @@
           "title": "三色竞赛图中的单色可达性与彩虹有向三角形",
           "value": "本问考察仅排除这种有向三角形能否保证存在一个共同起点。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "One vertex is allowed. The rainbow triangle must be cyclically oriented. The two alternatives may both hold.",
+        "correspondence": {
+          "conclusion": "The question asks whether forbidding just this directed triangle still guarantees a single starting vertex.",
+          "correspondence": "The three adjacencies form a directed triangle, necessarily with distinct vertices because loops are excluded. Injectivity on its three arc positions means all three colors differ. A single source is chosen before the destination. For each different destination the relation R can consist of the arcs of its monochromatic path. Conversely a nonempty walk in such an R uses only one color, and deleting repetitions gives a path.",
+          "definitions": "A tournament has exactly one arc on each pair and no loops. Colors on non-arcs are ignored. Rainbow means an injective coloring and monochromatic means a constant coloring on the selected arcs.",
+          "hypotheses": "All finite nonempty tournaments with an arc palette of size three.",
+          "reviewer": "site-review-fo3Tpj0ttakTOcDASHxkm1muSUcPi3uWwqgTkltCMkk",
+          "scope": "One vertex is allowed. The rainbow triangle must be cyclically oriented. The two alternatives may both hold.",
+          "source_statement": "In every tournament whose arcs are colored from a palette of three colors, must there be either a rainbow directed triangle or a vertex $v$ from which every other vertex is reachable by a monochromatic directed path?"
+        },
+        "dependencies": "Finite vertex and color sets, directed adjacency and the transitive closure of a single color relation.",
+        "domains": "All finite nonempty tournaments with an arc palette of size three.",
+        "evidence": {
+          "audit_sha256": "f5c2c6fbf90ac079f7f3bf607078784726cb0f15c4baaf2516146a4f789c830f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8d146dbdbb715b9ca08d6e3e766d9aebf03fb3d9ab673e67edbf9cd5d910e550"
+        },
+        "nonvacuity": "A directed triangle with three distinct arc colors realizes the first alternative. A vertex pointing directly to all others realizes the second.",
+        "preparer": "site-publication-52370b6b124e48817ae269ccbc67bf275cafc9e3",
+        "reviewer": "site-review-fo3Tpj0ttakTOcDASHxkm1muSUcPi3uWwqgTkltCMkk",
+        "source_sha256": "f87d8fb256055b3eef60b4c374f0a62d31f36f4876c73cc34e2afc56b562f809",
+        "target_digest": "28e09b9e2259b6d8910a87887f7f919c2d63d6d27d2d6e2a404325ce573bfde4"
+      },
+      "source": {
+        "authors": [
+          "Bill Sands",
+          "Norbert W. Sauer",
+          "Robert E. Woodrow"
+        ],
+        "locator": "Open Problem Garden 1808, first highlighted problem, three available colors",
+        "path": "README.md",
+        "prior_credit": "Bill Sands, Norbert W. Sauer and Robert E. Woodrow posed the three-color problem in 1982. The Garden uses paths out of the selected vertex. The tournament and arc-color conventions follow @LAPRAI in Open Math Agents.",
+        "revision": "52370b6b124e48817ae269ccbc67bf275cafc9e3",
+        "sha256": "f87d8fb256055b3eef60b4c374f0a62d31f36f4876c73cc34e2afc56b562f809"
+      },
+      "state": "ready",
+      "target_digest": "28e09b9e2259b6d8910a87887f7f919c2d63d6d27d2d6e2a404325ce573bfde4"
     }
   }
 }

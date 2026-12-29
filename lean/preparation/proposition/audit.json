@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With one vertex and no loops the unique vertex reaches every other vertex vacuously.",
+      "clause": "tournament",
+      "conclusion": "The encoding allows every finite tournament up to relabeling and excludes digraphs with missing pairs.",
+      "definitions": "No loop is permitted and exactly one arc appears between every pair of distinct vertices.",
+      "dependencies": "Mathlib digraph membership provides the relation and finiteness belongs to the vertex type.",
+      "hypotheses": "The finite nonempty tournament is the common input to both possible outcomes.",
+      "nonvacuity": "The directed three-cycle is a nontransitive tournament and is still allowed as input.",
+      "quantifiers": "Every finite nonempty vertex type and arbitrary digraph on it are quantified.",
+      "scope_and_credit": "The mathematical domain agrees with the first highlighted Garden question and the cited finite theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single arc labeled with the first color is allowed and gives a monochromatic path.",
+      "clause": "palette",
+      "conclusion": "Every usual labeling of the actual arcs extends to the ordered-pair function by any default color.",
+      "definitions": "Only labels on present arcs enter either the triangle or the paths in the conclusion.",
+      "dependencies": "The three-element type is nonempty, so extending a labeling to nonarcs introduces no restriction.",
+      "hypotheses": "The source gives three available colors and does not require each color to be used.",
+      "nonvacuity": "A directed triangle labeled with all three available colors realizes the rainbow outcome.",
+      "quantifiers": "One arbitrary labeling with values in a three-element type is chosen for the entire tournament.",
+      "scope_and_credit": "This palette is the one in the Sands, Sauer and Woodrow question, separate from the four-color witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An acyclic triangle on three vertices has no last-to-first arc in its topological order.",
+      "clause": "triangle",
+      "conclusion": "The displayed route is a directed triangle, and the separate color restriction makes it rainbow.",
+      "definitions": "Adjacency is required forward from the first vertex to the second, then to the third, then back.",
+      "dependencies": "Tournament adjacency and absence of loops suffice for the geometric part of the cycle predicate.",
+      "hypotheses": "Looplessness forces the three vertices to be distinct whenever the three required arcs are present.",
+      "nonvacuity": "A directed three-cycle gives actual witnesses before the independent distinct-color test.",
+      "quantifiers": "The existential witnesses give three successive vertices in one directed closed route.",
+      "scope_and_credit": "This covers the Garden directed-cycle clause without importing an exclusion of transitive triangles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A transitive one-color tournament has no rainbow triangle but its first vertex supplies the source.",
+      "clause": "choice",
+      "conclusion": "The disjunction is equivalent to requiring the source whenever no rainbow directed triangle exists.",
+      "definitions": "The two alternatives are the existence of a rainbow directed triangle and the existence of a common source.",
+      "dependencies": "Classical disjunction reasoning suffices for the source-when-no-triangle formulation in the literature.",
+      "hypotheses": "Both disjuncts refer to the same orientation and the same coloring fixed earlier in the target.",
+      "nonvacuity": "The triangle using three colors and the single-vertex case exhibit the alternatives independently.",
+      "quantifiers": "Every admitted tournament and coloring must satisfy at least one of the two alternatives.",
+      "scope_and_credit": "The disjunction is the three-color Garden question. Brown's example for four colors is a distinct question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On one vertex the sole vertex is a valid source without any incident arc.",
+      "clause": "source",
+      "conclusion": "The quantifier order rules out choosing a different starting vertex for each destination.",
+      "definitions": "A source must reach every distinct destination along a directed monochromatic path.",
+      "dependencies": "Only the direction of the arcs in the path matters. Reversing all arcs converts sink formulations to source formulations.",
+      "hypotheses": "The requirement excludes the source itself, so it does not ask for a positive-length return path.",
+      "nonvacuity": "A source in a transitive tournament may use direct arcs of different colors to different destinations.",
+      "quantifiers": "One source vertex is chosen before all other vertices. A path relation is chosen separately for each destination.",
+      "scope_and_credit": "The target follows the Garden outward convention while the original historical kernel formulation is inward.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A directed triangle colored with any repeat fails the rainbow predicate despite having the required arcs.",
+      "clause": "rainbow",
+      "conclusion": "Injectivity on the three positions means precisely that no two of the three colors agree.",
+      "definitions": "Each position selects the color of exactly one of the first, second and closing arcs.",
+      "dependencies": "The position type has exactly three elements, all covered by the two tests and the final branch.",
+      "hypotheses": "The three chosen arcs exist by the cycle predicate and are distinct by looplessness.",
+      "nonvacuity": "Using all three colors once on a directed cycle passes the injectivity condition.",
+      "quantifiers": "The labeling of the three cycle positions must be injective for the single witnessed triangle.",
+      "scope_and_credit": "The definition agrees with the Garden opening sentence at the precise length used by the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty relation satisfies equality of labels vacuously but cannot witness reachability to another vertex.",
+      "clause": "monochromatic",
+      "conclusion": "All arcs of any walk in a monochromatic relation have one common color along that walk.",
+      "definitions": "The subtype contains exactly the ordered pairs selected by that relation and labels them by the original coloring.",
+      "dependencies": "Nonempty reachability provides an arc whose label can be used as the common path color.",
+      "hypotheses": "The relation is required to use only actual arcs, so default labels on nonarcs cannot influence monochromatic reachability.",
+      "nonvacuity": "The relation containing the single arc of a two-vertex tournament is a valid monochromatic witness.",
+      "quantifiers": "For the chosen relation, every pair of its arcs has the same label.",
+      "scope_and_credit": "The common color is per path, as in the Garden, with no shared color demanded for all destinations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the closure is witnessed by the original directed arc and no concatenation is needed.",
+      "clause": "path",
+      "conclusion": "Deleting closed portions of a finite walk gives a directed path of the same color. Conversely, a path gives such a relation.",
+      "definitions": "Transitive closure concatenates present arcs in the forward direction into a walk with finite length.",
+      "dependencies": "Removing repetitions preserves endpoints, direction and the labels of retained arcs.",
+      "hypotheses": "Each used arc belongs to the chosen monochromatic subrelation of the original tournament.",
+      "nonvacuity": "Two consecutive arcs of a common color give a longer witness when no direct arc has that color.",
+      "quantifiers": "For each distinct destination the chosen directed subrelation must have a nonempty transitive-chain witness.",
+      "scope_and_credit": "The closure encoding agrees with the Garden directed-path formulation and does not impose a path-length bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8d146dbdbb715b9ca08d6e3e766d9aebf03fb3d9ab673e67edbf9cd5d910e550",
+  "repository": "lean4human/L4H-20261229-170631-0243-MonochromaticReachabilityOrRainbowDirectedTriangle",
+  "reviewer_operation": "site-review-fo3Tpj0ttakTOcDASHxkm1muSUcPi3uWwqgTkltCMkk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source and both translations ask the same dichotomy for a finite nonempty tournament with three available colors. The Lean proposition tests a directed cycle on three distinct vertices, injective labels on its three arcs, and one fixed starting vertex with a separately monochromatic path to each other vertex. All eight source clauses are checked above.",
+  "source_digest": "f87d8fb256055b3eef60b4c374f0a62d31f36f4876c73cc34e2afc56b562f809",
+  "target_id": "proposition"
+}
