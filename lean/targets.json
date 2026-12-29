@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261229-170631-0243-MonochromaticReachabilityOrRainbowDirectedTriangle",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "28e09b9e2259b6d8910a87887f7f919c2d63d6d27d2d6e2a404325ce573bfde4",
+      "source": {
+        "revision": "52370b6b124e48817ae269ccbc67bf275cafc9e3",
+        "path": "README.md",
+        "sha256": "f87d8fb256055b3eef60b4c374f0a62d31f36f4876c73cc34e2afc56b562f809",
+        "authors": [
+          "Bill Sands",
+          "Norbert W. Sauer",
+          "Robert E. Woodrow"
+        ],
+        "locator": "Open Problem Garden 1808, first highlighted problem, three available colors",
+        "prior_credit": "Bill Sands, Norbert W. Sauer and Robert E. Woodrow posed the three-color problem in 1982. The Garden uses paths out of the selected vertex. The tournament and arc-color conventions follow @LAPRAI in Open Math Agents."
+      },
+      "reading": {
+        "en": {
+          "statement": "In every tournament whose arcs are colored from a palette of three colors, must there be either a rainbow directed triangle or a vertex $v$ from which every other vertex is reachable by a monochromatic directed path?",
+          "title": "Monochromatic reachability or a rainbow directed triangle in a three-colored tournament",
+          "value": "The question asks whether forbidding just this directed triangle still guarantees a single starting vertex."
+        },
+        "zh": {
+          "statement": "用三种可用颜色给竞赛图的弧着色。是否一定存在彩虹有向三角形，或者存在一个顶点 $v$，从 $v$ 出发沿单色有向路径可以到达每个其他顶点？",
+          "title": "三色竞赛图中的单色可达性与彩虹有向三角形",
+          "value": "本问考察仅排除这种有向三角形能否保证存在一个共同起点。"
+        }
+      }
+    }
+  }
 }
